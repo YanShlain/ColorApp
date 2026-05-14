@@ -1,7 +1,10 @@
+import logging
+
 import httpx
 
 from app import config
 
+logger = logging.getLogger(__name__)
 PEER_TIMEOUT_SECONDS = 5.0
 
 
@@ -22,6 +25,7 @@ def fetch_peer_counts() -> list[dict[str, int]]:
                 response.raise_for_status()
                 peer_totals.append(response.json())
             except Exception as exc:
+                logger.error("Peer unreachable: %s (%s)", peer, exc)
                 raise PeerUnavailableError(f"Peer unreachable: {peer}") from exc
 
     return peer_totals

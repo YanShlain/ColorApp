@@ -33,7 +33,7 @@ function renderResults(statistics, total) {
         <span>${percent}%</span>
       </div>
       <div class="results__bar" aria-hidden="true">
-        <motion.div class="results__fill" style="width: ${percent}%"></div>
+        <div class="results__fill" style="width: ${percent}%"></div>
       </div>
     `;
     resultsList.appendChild(item);
